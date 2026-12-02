@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I DO TOO — Delirium in MOTION</title>
+    <meta name="description" content="Preview 'I DO TOO' from the Delirium in MOTION mixtape by THATO. Join the commotion now.">
+    <link rel="stylesheet" href="DELIRIUM.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='85'>💿</text></svg>"/>
+</head>
+<body class="track-i-do-too">
+    <div class="background-img"></div>
+
+    <header>
+        <nav>
+            <div class="logo" id="nav-logo">HYSTERIA 81</div>
+            <ol class="nav-list">
+                <li><a href="index.html" id="nav-dirty-blonde">dirty blonde</a></li>
+                <li><a href="glossy.html" id="nav-glossy">glossy</a></li>
+                <li><a href="italy.html" id="nav-italy">italy</a></li>
+                <li><a href="MOTH-TO-A-FLAME.html" id="nav-moth-to-a-flame">MOTH TO A FLAME</a></li>
+                <li class="active-track" id="nav-i-do-too">I DO TOO</li>
+                <li><a href="my-hair.html" id="nav-my-hair">my hair</a></li>
+            </ol>
+        </nav>
+    </header>
+
+    <header class="hero">
+        <div class="status-indicator" id="status-box">
+            <div class="pulse"></div>
+            <span>SYSTEM: ONLINE</span>
+        </div>
+
+        <div class="mixtape">
+            <h1 class="mixtape-name">Delirium in <span class="motion">MOTION</span></h1>
+        </div>
+        <p class="teaser-description">
+            A little something something to get you in the right party mood for tour. fuck that nigga boo!
+        </p>
+        <p>
+            <a href="https://bebe.ffm.to/dirtyblonde" class="mixtape-link" target="_blank" id="mixtape-pre-save">Pre-Save</a>
+        </p>
+    </header>
+
+    <main>
+        <section class="media-teaser" id="teaser-section">
+            <div class="teaser-wrapper">
+                <h2 class="teaser-head">
+                    Sometimes people will stay playing in your face. But you gotta put you first, Lucious
+                </h2>
+                <h2 class="teaser-head2">
+                     "I'm bout to fuck me up a bitch"
+                </h2>
+            </div>
+            <div class="media-container">
+                <audio id="i-do-too-audio" title="I DO TOO"
+                    src="Tate McRae - ANYTHING BUT LOVE (Instrumental) [VkLUqFuzed4].webm" type="audio/webm">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <div class="custom-player" id="audio-player-container">
+                    <button id="play-pause-btn" class="play-btn">
+                        PLAY
+                    </button>
+
+                    <div class="progress-wrapper" id="progress-wrapper">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+
+                    <div class="time-display" id="time-display">
+                        0:00
+                    </div>
+                    <div class="volume-container">
+                        <span class="vol-label">VOL</span>
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.75">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tracklist" class="tape-tracklist">
+            <h2 class="track-head">Tracklist</h2>
+            <ol>
+                <li><a href="index.html">dirty blonde</a></li>
+                <li><a href="glossy.html">glossy</a></li>
+                <li><a href="italy.html">italy</a></li>
+                <li><a href="MOTH-TO-A-FLAME.html">MOTH TO A FLAME</a></li>
+                <li class="active-track">I DO TOO</li>
+                <li><a href="my-hair.html">my hair</a></li>
+            </ol>
+        </section>
+
+        <section id="commotion" class="sign-up">
+            <h3>
+                Join: The COMMOTION!
+            </h3>
+            <p>
+                Pre-save the mixtape to be the first to know when it drops and enjoy early access for future shows and merch.
+            </p>
+            <form class="email-signup" id="signup-form">
+                <label for="email" class="visually-hidden">Enter your email</label>
+                <input type="email" id="email" placeholder="your email" required>
+                <button type="submit" id="btn-submit-signup">COMMOTION</button>
+            </form>
+            <p class="form-status" aria-live="polite"></p>
+            <p class="spam-mssg">
+                we promise not to spam you &lt;3
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <ul class="social-links">
+            <li><a href="https://open.spotify.com/artist/64M6ah0SkkRsnPGtGiRAbb" target="_blank" id="footer-link-spotify">Spotify</a></li>
+            <li><a href="https://music.apple.com/artist/tinashe/464835513" target="_blank" id="footer-link-apple">Apple Music</a></li>
+            <li><a href="https://www.youtube.com/@AD%C3%89LAJERGOV%C3%81" target="_blank" class="yt" id="footer-link-yt">YouTube</a></li>
+            <li><a href="https://www.instagram.com/flolikethis/" target="_blank" id="footer-link-ig">Instagram</a></li>
+        </ul>
+        <p>&copy; 2026 HYSTERIA 81. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const allPlayers = document.querySelectorAll('.media-container');
+
+        allPlayers.forEach(player => {
+            const audio = player.querySelector('audio');
+            const playBtn = player.querySelector('.play-btn');
+            const progressWrapper = player.querySelector('.progress-wrapper');
+            const progressBar = player.querySelector('.progress-bar');
+            const timeDisplay = player.querySelector('.time-display');
+            const volumeSlider = player.querySelector('input[type="range"]');
+
+            playBtn.addEventListener('click', () => {
+                if (!audio.hasAttribute('src')) {
+                    alert('This track is coming soon.');
+                    return;
+                }
+                if (audio.paused) {
+                    audio.play();
+                    playBtn.textContent = 'PAUSE';
+                    playBtn.style.color = 'var(--secondary-accent-color)';
+                } else {
+                    audio.pause();
+                    playBtn.textContent = 'PLAY';
+                    playBtn.style.color = 'var(--accent-color)';
+                }
+            });
+
+            audio.addEventListener('timeupdate', () => {
+                const progressPercent = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+                progressBar.style.width = `${progressPercent}%`;
+
+                const currentMinutes = Math.floor(audio.currentTime / 60);
+                let currentSeconds = Math.floor(audio.currentTime % 60);
+                if (currentSeconds < 10) currentSeconds = `0${currentSeconds}`;
+
+                timeDisplay.textContent = `${currentMinutes}:${currentSeconds}`;
+            });
+
+            volumeSlider.addEventListener('input', (e) => {
+                audio.volume = e.target.value;
+            });
+
+            progressWrapper.addEventListener('click', (e) => {
+                const wrapperWidth = progressWrapper.clientWidth;
+                const clickX = e.offsetX;
+                if (audio.duration) {
+                    audio.currentTime = (clickX / wrapperWidth) * audio.duration;
+                }
+            });
+        });
+
+        const signupForm = document.querySelector('#signup-form');
+        if (signupForm) {
+            signupForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const emailInput = signupForm.querySelector('input[type="email"]');
+                const status = document.querySelector('.form-status');
+                if (emailInput.checkValidity()) {
+                    status.textContent = 'You’re on the list.';
+                    signupForm.reset();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
